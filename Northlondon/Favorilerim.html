@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorilerim</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="app"></div>
+
+    <script type="module">
+        import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+        // ===== Header Component =====
+        const HeaderComponent = {
+            name: 'HeaderComponent',
+            template: `
+            <header class="header">
+                <div class="header-left">
+                    <div class="menu">
+                        <i class="fa-solid fa-bars menu-icon"></i>
+                        <span class="menu-text">Menü</span>
+                    </div>
+                    <nav class="nav-links">
+                        <a href="#">ÇOK SATANLAR</a>
+                        <a href="#">ÜST GİYİM</a>
+                        <a href="#">ALT GİYİM</a>
+                    </nav>
+                </div>
+                <div class="header-center">
+                    <img src="https://static.ticimax.cloud/cdn-cgi/image/width=-,quality=99/43569/uploads/images/logonorth.png" alt="North London Logo" class="logo">
+                </div>
+                <div class="header-right">
+                    <div class="icon-group">
+                        <a href="#" class="icon-item">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Arama</span>
+                        </a>
+                        <a href="Login.html" class="icon-item">
+                            <i class="fa-regular fa-user"></i>
+                            <span>Üye Girişi / Üye Ol</span>
+                        </a>
+                        <a href="favs.htm" class="icon-item">
+                            <i class="fa-regular fa-heart"></i>
+                            <span>Favorilerim</span>
+                        </a>
+                        <a href="sepet.html" class="icon-item">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Sepetim</span>
+                            <div class="badge">0</div>
+                        </a>
+                    </div>
+                </div>
+            </header>
+            `
+        };
+
+        // ===== Footer Component =====
+        const FooterComponent = {
+            name: 'FooterComponent',
+            template: `
+                <footer class="footer">
+                    <div class="footer-column">
+                        <h4>Kurumsal</h4>
+                        <a href="#">Hakkımızda</a>
+                        <a href="#">E-Mağazalarımız</a>
+                        <a href="#">İletişim</a>
+                        <a href="#">Gizlilik Politikası</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Müşteri İlişkileri</h4>
+                        <a href="#">Üyelik</a>
+                        <a href="#">İptal & Iade & Değişim</a>
+                        <a href="#">Kargo & Teslimat</a>
+                        <a href="#">Mesafeli Satış Sözleşmesi</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Yardım</h4>
+                        <a href="#">Müşteri Hizmetleri</a>
+                        <a href="#">Sıkça Sorulan Sorular</a>
+                        <a href="#">Kargo Takibi</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Sosyal Medya</h4>
+                        <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Uygulamalar</h4>
+                        <img src="https://static.ticimax.cloud/43569/customcss/images/app.png" alt="App Store" />
+                        <img src="https://static.ticimax.cloud/43569/customcss/images/play.png" alt="Google Play" />
+                    </div>
+                </footer>
+            `
+        };
+
+        // ===== Main ToProducts Component (Favorilerim İçeriği) =====
+        const ToProducts = {
+            name: 'ToProducts',
+            components: {
+                'header-component': HeaderComponent,
+                'footer-component': FooterComponent
+            },
+            data() {
+                return {
+                    products: [], 
+                    filters: {}
+                };
+            },
+            template: `
+                <header-component></header-component>
+
+                <div class="main-content-wrapper">
+                    
+                    <div class="account-sidebar">
+                        <ul>
+                            <li><a href="#"><i class="fa-regular fa-user"></i> Hesap Ayarlarım <i class="fa-solid fa-angle-right"></i></a></li>
+                            <li><a href="#"><i class="fa-regular fa-bell"></i> Siparişlerim</a></li>
+                            <li><a href="#"><i class="fa-solid fa-rotate-left"></i> İade Taleplerim</a></li>
+                            <li><a href="#"><i class="fa-solid fa-xmark"></i> İptal Taleplerim</a></li>
+                            <li><a href="#"><i class="fa-solid fa-bag-shopping"></i> Alışveriş Sepetim</a></li>
+                            
+                            <li><a href="#" class="active"><i class="fa-regular fa-heart"></i> Favorilerim</a></li>
+                            
+                            <li><a href="#"><i class="fa-regular fa-comment"></i> Yorumlarım</a></li>
+                            <li><a href="#"><i class="fa-solid fa-list-ul"></i> İstek Listelerim</a></li>
+                            <li><a href="#"><i class="fa-solid fa-arrow-down"></i> Fiyat Alarm Listem</a></li>
+                            <li><a href="#"><i class="fa-solid fa-arrow-up"></i> Stok Alarm Listem</a></li>
+                            <li><a href="#"><i class="fa-regular fa-calendar-check"></i> Sözleşmelerim</a></li>
+                            <li><a href="#"><i class="fa-solid fa-money-bill-transfer"></i> Para Puan / Hediye Çeki <i class="fa-solid fa-angle-right"></i></a></li>
+                            <li><a href="#"><i class="fa-solid fa-circle-question"></i> Destek Taleplerim</a></li>
+                            <li><a href="#"><i class="fa-regular fa-address-book"></i> Havale Bildirim Formu</a></li>
+                            <li><a href="#"><i class="fa-solid fa-right-from-bracket"></i> Güvenli Çıkış</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="favorite-content">
+                        <div class="empty-favorites-message">
+                            <div class="favorite-icon-box">
+                                <i class="fa-regular fa-heart"></i>
+                            </div>
+                            <h2>Favori İlk Ürününü Ekle</h2>
+                            <p>Beğendiğin ürünü favorilere ekle, dilediğinde satın al.</p>
+                            <a href="/"> 
+                                <button class="start-shopping-button">Alışverişe Başla</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <footer-component></footer-component>
+            `
+        };
+
+        createApp(ToProducts).mount('#app');
+
+    </script>
+</body>
+</html>

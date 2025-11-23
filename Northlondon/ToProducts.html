@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürünler</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+    import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+    // Header Component
+    const HeaderComponent = {
+      name: 'HeaderComponent',
+      template: `
+      <header class="header">
+        <div class="header-left">
+          <div class="menu">
+            <i class="fa-solid fa-bars menu-icon"></i>
+            <span class="menu-text">Menü</span>
+          </div>
+          <nav class="nav-links">
+            <a href="#">ÇOK SATANLAR</a>
+            <a href="#">ÜST GİYİM</a>
+            <a href="#">ALT GİYİM</a>
+          </nav>
+        </div>
+        <div class="header-center">
+          <img src="https://static.ticimax.cloud/cdn-cgi/image/width=-,quality=99/43569/uploads/images/logonorth.png" alt="North London Logo" class="logo">
+        </div>
+        <div class="header-right">
+          <div class="icon-group">
+            <a href="#" class="icon-item">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Arama</span>
+            </a>
+            <a href="Login.html" class="icon-item">
+              <i class="fa-regular fa-user"></i>
+              <span>Üye Girişi / Üye Ol</span>
+            </a>
+            <a href="favorilerim.html" class="icon-item">
+              <i class="fa-regular fa-heart"></i>
+              <span>Favorilerim</span>
+            </a>
+            <a href="sepet.html" class="icon-item">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>Sepetim</span>
+              <div class="badge">0</div>
+            </a>
+          </div>
+        </div>
+      </header>
+      `
+    };
+
+    // Footer Component
+    const FooterComponent = {
+      name: 'FooterComponent',
+      template: `
+        <footer class="footer">
+          <div class="footer-column">
+            <h4>Kurumsal</h4>
+            <a href="#">Hakkımızda</a>
+            <a href="#">E-Mağazalarımız</a>
+            <a href="#">İletişim</a>
+            <a href="#">Gizlilik Politikası</a>
+          </div>
+          <div class="footer-column">
+            <h4>Müşteri İlişkileri</h4>
+            <a href="#">Üyelik</a>
+            <a href="#">İptal & Iade & Değişim</a>
+            <a href="#">Kargo & Teslimat</a>
+            <a href="#">Mesafeli Satış Sözleşmesi</a>
+          </div>
+          <div class="footer-column">
+            <h4>Yardım</h4>
+            <a href="#">Müşteri Hizmetleri</a>
+            <a href="#">Sıkça Sorulan Sorular</a>
+            <a href="#">Kargo Takibi</a>
+          </div>
+          <div class="footer-column">
+            <h4>Sosyal Medya</h4>
+            <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+          </div>
+          <div class="footer-column">
+            <h4>Uygulamalar</h4>
+            <img src="https://static.ticimax.cloud/43569/customcss/images/app.png" alt="App Store" />
+            <img src="https://static.ticimax.cloud/43569/customcss/images/play.png" alt="Google Play" />
+          </div>
+        </footer>
+      `
+    };
+
+    // Main ToProducts Component
+    const ToProducts = {
+      name: 'ToProducts',
+      components: {
+        'header-component': HeaderComponent,
+        'footer-component': FooterComponent
+      },
+      data() {
+        return {
+          products: [
+            { id: 1, title: 'Gri Yarım Fermuar Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/gri-yarim-fermuar-oversize-sweatshirt--94f-b9.jpg', price: 'BUGÜNE ÖZEL 499,95₺' },
+            { id: 2, title: 'Siyah Yarım Fermuar Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=165,quality=85/43569/uploads/urunresimleri/buyuk/siyah-yarim-fermuar-oversize-sweatshir--4959-.jpg', price: 'BUGÜNE ÖZEL 499,95₺' },
+            { id: 3, title: 'Siyah Polar Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=165,quality=85/43569/uploads/urunresimleri/buyuk/siyah-yarim-fermuar-oversize-sweatshir-9c5-4a.jpg', price: 'BUGÜNE ÖZEL 499,95₺' },
+            { id: 4, title: 'Antrasit Polo Yaka Polar Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=165,quality=85/43569/uploads/urunresimleri/buyuk/antrasit-polo-yaka-polar-oversize-swea-dc037b.jpg', price: 'BUGÜNE ÖZEL 499,95₺' },
+            { id: 5, title: 'Kapüşonlu İndigo Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=165,quality=85/43569/uploads/urunresimleri/buyuk/kapusonlu-indigo-oversize-sweatshirt-w-9-d9ed.jpg', price: 'BUGÜNE ÖZEL 499,95₺' },
+            { id: 6, title: 'Kapüşonlu Siyah Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=165,quality=85/43569/uploads/urunresimleri/buyuk/kapusonlu-siyah-oversize-sweatshirt-ww-f960-f.jpg', price: 'BUGÜNE ÖZEL 499,95₺' },
+            { id: 7, title: 'Kapüşonlu Kahverengi Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=165,quality=85/43569/uploads/urunresimleri/buyuk/kapusonlu-kahverengi-oversize-sweatshi-be86-9.jpg', price: 'BUGÜNE ÖZEL 499,95₺' },
+            { id: 8, title: 'Kapişonlu Üç İplik Gri Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=165,quality=85/43569/uploads/urunresimleri/buyuk/kapusonlu-gri-oversize-sweatshirt-www.-1dc501.jpg', price: 'BUGÜNE ÖZEL 499,95₺' },
+            { id: 9, title: 'Yeşil Yarım Fermuar Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/yesil-yarim-fermuar-oversize-sweatshir-4583d1.jpg', price: '₺BUGÜNE ÖZEL 499,95₺' },
+            { id: 10, title: '333 Baskılı Kapüşonlu Siyah Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/erkek-333-baskili-kapusonlu-siyah-over-1b553-.jpg', price: '₺BUGÜNE ÖZEL 499,95₺' },
+            { id: 11, title: 'Nakış Baskılı Yeşil Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/erkek-nakis-baskili-bisiklet-yaka-yesi-e-b275.jpg', price: '₺BUGÜNE ÖZEL 499,95₺' },
+            { id: 12, title: 'Nakış Baskılı Bordo Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/erkek-nakis-baskili-bisiklet-yaka-bord-7e-fae.jpg', price: 'BUGÜNE ÖZEL 499,95₺' },
+            { id: 13, title: 'Renk Bloklu Gri Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/north-london-erkek-renk-bloklu-uc-ipli-c-838c.jpg', price: 'BUGÜNE ÖZEL 599,94₺' },
+            { id: 14, title: 'Önü Düğmeli Fermuarlı Gri Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/north-london-erkek-renk-bloklu-uc-ipli-387e86.jpg', price: 'BUGÜNE ÖZEL 599,94₺' },
+            { id: 15, title: '333 Baskılı Gri Oversize Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/erkek-333-baskili-kapusonlu-gri-oversi--e8bda.jpg', price: '₺BUGÜNE ÖZEL 499,95₺' },
+            { id: 16, title: 'Siyah Kuzu Peluş Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/siyah-kuzu-pelus-sweatshirt-www.northl-aed-4f.jpg', price: 'BUGÜNE ÖZEL 699,95₺' },
+            { id: 17, title: 'Kahverengi Kuzu Peluş Sweatshirt', image: 'https://static.ticimax.cloud/cdn-cgi/image/width=205,quality=85/43569/uploads/urunresimleri/buyuk/kahverengi-kuzu-pelus-sweatshirt-www.n-4bdf-8.jpg', price: 'BUGÜNE ÖZEL 699,95₺' }
+          ],
+          filters: {
+            categories: ['Üst Giyim', 'Gömlek', 'Sweatshirt', 'T-shirt'],
+            brands: ['NorthLondon']
+          }
+        };
+      },
+      methods: {
+        goToDetail(product) {
+          alert(product.title + ' sayfasına yönlendirilecek!');
+        }
+      },
+      methods: {
+        goToDetail(product) {
+            // 🎯 ALERT YERİNE YÖNLENDİRME: product-detail.html sayfasına ürün ID'sini gönderir.
+            window.location.href = `product-detail.html?id=${product.id}`;
+        }
+    },
+      template: `
+        <header-component></header-component>
+
+        <div class="main-container" style="display:flex; margin:20px;">
+          
+          <!-- Filtreleme Bloğu -->
+          <aside class="filter-sidebar" style="width:250px; padding:15px; border:1px solid #ddd; border-radius:8px; margin-right:20px;">
+            <h3>Filtreleme</h3>
+            <div class="filter-section">
+              <h4>Kategoriler</h4>
+              <ul style="list-style:none; padding-left:0;">
+                <li v-for="category in filters.categories" :key="category">
+                  <label>
+                    <input type="checkbox" /> {{ category }}
+                  </label>
+                </li>
+              </ul>
+            </div>
+            <div class="filter-section" style="margin-top:15px;">
+              <h4>Markalar</h4>
+              <ul style="list-style:none; padding-left:0;">
+                <li v-for="brand in filters.brands" :key="brand">
+                  <label>
+                    <input type="checkbox" /> {{ brand }}
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- Ürün Listesi -->
+          <div class="products-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:20px; flex:1;">
+            <div v-for="product in products" :key="product.id" class="product-card" style="border:1px solid #ddd; padding:10px; border-radius:8px; text-align:center;">
+              <img :src="product.image" :alt="product.title" style="max-width:100%; height:auto;" />
+              <div class="product-info" style="margin-top:10px;">
+                <strong>{{ product.title }}</strong><br>
+                <button @click="goToDetail(product)" style="margin-top:5px; padding:5px 10px; cursor:pointer;">{{ product.price }}</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <footer-component></footer-component>
+      `
+    };
+
+    createApp(ToProducts).mount('#app');
+
+  </script>
+</body>
+</html>

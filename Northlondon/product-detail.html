@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayı</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="app"></div>
+
+    <script type="module">
+        import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+        // --- Header Component (ToProducts.html'den kopyalanmıştır) ---
+        const HeaderComponent = { 
+            name: 'HeaderComponent',
+            template: `
+            <header class="header">
+                <div class="header-left">
+                    <div class="menu">
+                        <i class="fa-solid fa-bars menu-icon"></i>
+                        <span class="menu-text">Menü</span>
+                    </div>
+                    <nav class="nav-links">
+                        <a href="#">ÇOK SATANLAR</a>
+                        <a href="#">ÜST GİYİM</a>
+                        <a href="#">ALT GİYİM</a>
+                    </nav>
+                </div>
+                <div class="header-center">
+                    <img src="https://static.ticimax.cloud/cdn-cgi/image/width=-,quality=99/43569/uploads/images/logonorth.png" alt="North London Logo" class="logo">
+                </div>
+                <div class="header-right">
+                    <div class="icon-group">
+                        <a href="#" class="icon-item">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Arama</span>
+                        </a>
+                        <a href="Login.html" class="icon-item">
+                            <i class="fa-regular fa-user"></i>
+                            <span>Üye Girişi / Üye Ol</span>
+                        </a>
+                        <a href="favorilerim.html" class="icon-item">
+                            <i class="fa-regular fa-heart"></i>
+                            <span>Favorilerim</span>
+                        </a>
+                        <a href="sepet.html" class="icon-item">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Sepetim</span>
+                            <div class="badge">0</div>
+                        </a>
+                    </div>
+                </div>
+            </header>
+            `
+        };
+
+        // --- Footer Component (ToProducts.html'den kopyalanmıştır) ---
+        const FooterComponent = { 
+            name: 'FooterComponent',
+            template: `
+                <footer class="footer">
+                    <div class="footer-column">
+                        <h4>Kurumsal</h4>
+                        <a href="#">Hakkımızda</a>
+                        <a href="#">E-Mağazalarımız</a>
+                        <a href="#">İletişim</a>
+                        <a href="#">Gizlilik Politikası</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Müşteri İlişkileri</h4>
+                        <a href="#">Üyelik</a>
+                        <a href="#">İptal & Iade & Değişim</a>
+                        <a href="#">Kargo & Teslimat</a>
+                        <a href="#">Mesafeli Satış Sözleşmesi</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Yardım</h4>
+                        <a href="#">Müşteri Hizmetleri</a>
+                        <a href="#">Sıkça Sorulan Sorular</a>
+                        <a href="#">Kargo Takibi</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Sosyal Medya</h4>
+                        <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Uygulamalar</h4>
+                        <img src="https://static.ticimax.cloud/43569/customcss/images/app.png" alt="App Store" />
+                        <img src="https://static.ticimax.cloud/43569/customcss/images/play.png" alt="Google Play" />
+                    </div>
+                </footer>
+            `
+        };
+
+        // --- TÜM ÜRÜN LİSTESİ (Detay verilerini içerecek şekilde genişletildi) ---
+        // Bu veriyi ToProducts.html'den kopyalayıp detay verileri ekledik.
+// --- TÜM ÜRÜN LİSTESİ (17 Ürün Entegre Edildi) ---
+        const ALL_PRODUCTS = [
+            { 
+                id: 1, 
+                title: 'Gri Yarım Fermuar Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/gri-yarim-fermuar-oversize-sweatshirt--94f-b9.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Tam kalıptır.", "Ürün kumaşı: Üç iplik şardonludur.", "Modelin ölçüleri: Boy 187, Göğüs:97, Bel:77, Basen:96.", "Mankenin üzerindeki beden: L", "15 gün içinde ücretsiz iade."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 2, 
+                title: 'Siyah Yarım Fermuar Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/siyah-yarim-fermuar-oversize-sweatshir--4959-.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Tam kalıptır.", "Ürün kumaşı: Üç iplik şardonludur.", "Yarım fermuarlı tasarım.", "Oversize kesim."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 3, 
+                title: 'Siyah Polar Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/siyah-yarim-fermuar-oversize-sweatshir-9c5-4a.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Sıcak tutan polar kumaş.", "Kış ayları için ideal.", "Rahat kalıp.", "Tam kalıptır."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 4, 
+                title: 'Antrasit Polo Yaka Polar Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/antrasit-polo-yaka-polar-oversize-swea-dc037b.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Polo yaka detayı.", "Antrasit renk.", "Yumuşak doku.", "Oversize kesim."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 5, 
+                title: 'Kapüşonlu İndigo Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/kapusonlu-indigo-oversize-sweatshirt-w-9-d9ed.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Kapüşonlu.", "Canlı indigo rengi.", "Kanguru cep detaylı.", "Rahat kullanım."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 6, 
+                title: 'Kapüşonlu Siyah Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/kapusonlu-siyah-oversize-sweatshirt-ww-f960-f.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Klasik siyah kapüşonlu.", "Her kombine uygun.", "Oversize rahatlık.", "Pamuklu kumaş."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 7, 
+                title: 'Kapüşonlu Kahverengi Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/kapusonlu-kahverengi-oversize-sweatshi-be86-9.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Toprak tonları.", "Yumuşak iç doku.", "Günlük kullanım için ideal.", "Tam kalıp."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 8, 
+                title: 'Kapişonlu Üç İplik Gri Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/kapusonlu-gri-oversize-sweatshirt-www.-1dc501.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Üç iplik kalın kumaş.", "Soğuk havalar için uygun.", "Gri melanj.", "Geniş kapüşon."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 9, 
+                title: 'Yeşil Yarım Fermuar Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/yesil-yarim-fermuar-oversize-sweatshir-4583d1.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Trend yeşil tonu.", "Yarım fermuar yaka.", "Lastikli kol manşetleri.", "Spor şıklık."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 10, 
+                title: '333 Baskılı Kapüşonlu Siyah Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/erkek-333-baskili-kapusonlu-siyah-over-1b553-.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Özel tasarım 333 baskı.", "Siyah zemin üzerine beyaz detaylar.", "Kanguru cep.", "Oversize."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 11, 
+                title: 'Nakış Baskılı Yeşil Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/erkek-nakis-baskili-bisiklet-yaka-yesi-e-b275.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Kaliteli nakış işleme.", "Bisiklet yaka.", "Salaş kesim.", "Yumuşak doku."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 12, 
+                title: 'Nakış Baskılı Bordo Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/erkek-nakis-baskili-bisiklet-yaka-bord-7e-fae.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Bordo renk.", "Göğüs kısmı nakışlı.", "Pamuklu kumaş.", "Rahat kalıp."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 13, 
+                title: 'Renk Bloklu Gri Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/north-london-erkek-renk-bloklu-uc-ipli-c-838c.jpg', 
+                price: 650.00, 
+                discountedPrice: 599.94, 
+                discountRate: 8, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Modern renk blokları.", "Spor tarz.", "Üç iplik şardonlu.", "Sıcak tutar."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 14, 
+                title: 'Önü Düğmeli Fermuarlı Gri Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/north-london-erkek-renk-bloklu-uc-ipli-387e86.jpg', 
+                price: 650.00, 
+                discountedPrice: 599.94, 
+                discountRate: 8, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Düğme ve fermuar detaylı.", "Farklı tasarım.", "Sıcak tutan kumaş.", "Günlük şıklık."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 15, 
+                title: '333 Baskılı Gri Oversize Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/erkek-333-baskili-kapusonlu-gri-oversi--e8bda.jpg', 
+                price: 555.50, 
+                discountedPrice: 499.95, 
+                discountRate: 10, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Sırt baskılı.", "Gri renk.", "Geniş kapüşon.", "Oversize fit."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 16, 
+                title: 'Siyah Kuzu Peluş Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/siyah-kuzu-pelus-sweatshirt-www.northl-aed-4f.jpg', 
+                price: 750.00, 
+                discountedPrice: 699.95, 
+                discountRate: 7, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Yumuşacık peluş doku.", "Ekstra sıcaklık.", "Trend görünüm.", "Tam kalıp."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            },
+            { 
+                id: 17, 
+                title: 'Kahverengi Kuzu Peluş Sweatshirt', 
+                image: 'https://static.ticimax.cloud/cdn-cgi/image/width=540,quality=99/43569/uploads/urunresimleri/buyuk/kahverengi-kuzu-pelus-sweatshirt-www.n-4bdf-8.jpg', 
+                price: 750.00, 
+                discountedPrice: 699.95, 
+                discountRate: 7, 
+                sizes: ["S", "M", "L", "XL"], 
+                brand: "North London", 
+                features: ["Kahverengi peluş.", "Kışın vazgeçilmezi.", "Rahat kesim.", "Kaliteli kumaş."], 
+                breadcrumb: ["Anasayfa", "Üst Giyim", "Sweatshirt"] 
+            }
+        ];;
+
+        // --- BİLEŞEN: Ürün Detay Sayfası ---
+        const ProductDetailPage = {
+            components: { 'header-component': HeaderComponent, 'footer-component': FooterComponent },
+            data() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const productId = parseInt(urlParams.get('id')) || 1; 
+
+                const product = ALL_PRODUCTS.find(p => p.id === productId);
+
+                return {
+                    product: product || null, 
+                    selectedSize: 'M',
+                    selectedQuantity: 1,
+                    activeTab: 'ozellikler'
+                };
+            },
+            computed: {
+                breadcrumbPath() {
+                    return this.product ? this.product.breadcrumb.join(' > ') : 'Ürün Bulunamadı';
+                },
+                // Fiyatı TL olarak biçimlendir
+                formattedDiscountedPrice() {
+                    return this.product.discountedPrice.toFixed(2).replace('.', ',');
+                },
+                formattedPrice() {
+                    return this.product.price.toFixed(2).replace('.', ',');
+                }
+            },
+            methods: {
+                bedenSec(size) {
+                    this.selectedSize = size;
+                },
+                sepeteEkle() {
+                    if (this.product) {
+                        alert(`${this.product.title} (${this.selectedSize} beden, ${this.selectedQuantity} adet) sepete eklendi!`);
+                    }
+                }
+            },
+            template: `
+                <div>
+                    <header-component></header-component>
+
+                    <div v-if="product" class="product-page-container">
+                        
+                        <div class="breadcrumb-area">
+                            {{ breadcrumbPath }} > <b>{{ product.title }}</b>
+                        </div>
+                        
+                        <div class="product-main-area">
+                            
+                            <div class="product-images">
+                                <img :src="product.image" :alt="product.title" class="main-image">
+                                
+                                <div class="social-info" style="display: flex; gap: 10px; margin-top: 15px;">
+                                    <a href="#" style="background-color: #25d366; color: white; padding: 10px; flex-grow: 1; text-align: center; border-radius: 5px; text-decoration: none;"><i class="fa-brands fa-whatsapp"></i> WhatsApp ile Sipariş</a>
+                                    <a href="#" style="background-color: #f4f4f4; color: #333; padding: 10px; flex-grow: 1; text-align: center; border-radius: 5px; text-decoration: none; border: 1px solid #ccc;"><i class="fa-solid fa-share-alt"></i> Arkadaşın ile Paylaş</a>
+                                </div>
+                                
+                            </div>
+
+                            <div class="product-details">
+                                <h1>{{ product.title }}</h1>
+                                <p class="brand">Marka: {{ product.brand }}</p>
+
+                                <div class="price-area">
+                                    <span class="discount-rate">-%{{ product.discountRate }} İNDİRİMLİ</span>
+                                    <span class="old-price">₺{{ formattedPrice }}</span>
+                                    <span class="special-offer">BUGÜNE ÖZEL ₺{{ formattedDiscountedPrice }}</span>
+                                </div>
+
+                                <div class="color-options"><h4>Renk Seçenekleri</h4></div>
+
+                                <div class="size-options">
+                                    <h4>Beden</h4>
+                                    <div class="size-buttons">
+                                        <button 
+                                            v-for="size in product.sizes" 
+                                            :key="size"
+                                            :class="{ active: selectedSize === size }"
+                                            @click="bedenSec(size)">
+                                            {{ size }}
+                                        </button>
+                                    </div>
+                                    <a href="#" class="size-table-link" style="font-size: 13px; color: #007bff; margin-top: 10px; display: inline-block;">Hangi Bedensin? | Beden Tablosu</a>
+                                </div>
+
+                                <div class="add-to-cart-area">
+                                    <div class="quantity-control">
+                                        <button @click="selectedQuantity > 1 ? selectedQuantity-- : null">-</button>
+                                        <span>{{ selectedQuantity }}</span>
+                                        <button @click="selectedQuantity++">+</button>
+                                    </div>
+                                    
+                                    <button class="add-to-cart-button" @click="sepeteEkle">SEPETE EKLE</button>
+                                    
+                                    <button class="favorite-button">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-tabs">
+                            <div class="tab-headers">
+                                <span :class="{ active: activeTab === 'ozellikler' }" @click="activeTab = 'ozellikler'">ÜRÜN ÖZELLİKLERİ</span>
+                                <span :class="{ active: activeTab === 'yorumlar' }" @click="activeTab = 'yorumlar'">YORUMLAR(0)</span>
+                                <span :class="{ active: activeTab === 'odeme' }" @click="activeTab = 'odeme'">ÖDEME SEÇENEKLERİ</span>
+                            </div>
+                            <div class="tab-content" v-if="activeTab === 'ozellikler'">
+                                <ul>
+                                    <li v-for="ozellik in product.features">{{ ozellik }}</li>
+                                </ul>
+                            </div>
+                            <div class="tab-content" v-if="activeTab === 'yorumlar'">
+                                <p>Bu ürün için henüz yorum yapılmamıştır.</p>
+                            </div>
+                            <div class="tab-content" v-if="activeTab === 'odeme'">
+                                <p>Kapıda ödeme ve kredi kartıyla ödeme seçenekleri mevcuttur.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else class="product-page-container" style="text-align: center; padding: 50px;">
+                        <h1>Ürün Bulunamadı 😔</h1>
+                        <p>Lütfen geçerli bir ürün ID'si ile sayfayı ziyaret edin.</p>
+                        <a href="ToProducts.html">Ürün Listesine Geri Dön</a>
+                    </div>
+                    
+                    <footer-component></footer-component>
+                </div>
+            `
+        };
+
+        createApp(ProductDetailPage).mount('#app');
+    </script>
+</body>
+</html>
